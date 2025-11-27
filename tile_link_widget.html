@@ -1,0 +1,129 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #4689cc; -webkit-text-stroke: #4689cc; background-color: #171818}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #4689cc; -webkit-text-stroke: #4689cc; background-color: #171818; min-height: 16.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="pt-BR"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;Widget de Link entre Tiles&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Carrega o Tailwind CSS para um estilo rápido e responsivo --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Define a fonte Inter (padrão recomendado) */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>body {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>justify-content: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>min-height: 100vh;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: #f7f9fb; /* Cor de fundo suave */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Garantir que o body preencha o iframe/embed */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>html, body {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>height: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.tile-container {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cursor: pointer;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transition: transform 0.2s, box-shadow 0.2s;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.tile-container:hover {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transform: translateY(-4px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.tile-container:active {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transform: translateY(-2px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body class="p-4"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- O Card Principal que representa o Tile Clicável --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="tile-widget"<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">         </span>class="tile-container w-full max-w-sm p-6 bg-white rounded-xl shadow-lg border border-gray-100 flex flex-col items-center text-center"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Ícone (usando Lucide Icons via inline SVG para auto-suficiência) --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link-2 text-indigo-500 mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;path d="M9 17H7A5 5 0 0 1 7 7h2"/&gt;&lt;path d="M15 7h2a5 5 0 0 1 0 10h-2"/&gt;&lt;line x1="8" x2="16" y1="12" y2="12"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/svg&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h2 id="tile-title" class="text-xl font-bold text-gray-800 mb-2"&gt;Tile Vinculado&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p class="text-sm text-gray-500 mb-4"&gt;Clique para ir ao próximo artefato.&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Exibe a URL de destino ou uma mensagem de erro --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="p-2 w-full bg-indigo-50 border border-indigo-200 rounded-lg text-sm truncate"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span id="target-display" class="text-indigo-600 font-medium"&gt;Carregando...&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Script JavaScript para funcionalidade --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Função utilitária para buscar parâmetros da URL (simulando a configuração do xtiles)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const getURLParameter = (name) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const regex = new RegExp('[\\?&amp;]' + name + '=([^&amp;#]*)');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const results = regex.exec(location.search);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const tileWidget = document.getElementById('tile-widget');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const targetDisplay = document.getElementById('target-display');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const tileTitle = document.getElementById('tile-title');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Pega o URL de destino do parâmetro 'targetUrl' na URL do iframe/widget</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const targetUrl = getURLParameter('targetUrl');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const tileName = getURLParameter('tileName') || 'Tile Vinculado';</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (targetUrl) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>tileTitle.textContent = tileName;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Exibe uma versão amigável da URL</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const url = new URL(targetUrl);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>targetDisplay.textContent = url.hostname + url.pathname;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} catch (e) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Se a URL for inválida, exibe a URL bruta</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>targetDisplay.textContent = targetUrl;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Lógica de click</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const handleTileClick = () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Abre o link na mesma aba, pois se estiver em um iframe, o xtiles</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// deve ter a política de segurança que permite a navegação.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>window.open(targetUrl, '_top');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>tileWidget.addEventListener('click', handleTileClick);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Caso não haja URL configurada</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>tileWidget.classList.remove('tile-container');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>tileWidget.style.cursor = 'default';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>tileTitle.textContent = 'Erro de Configuração';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>targetDisplay.textContent = 'Por favor, defina o parâmetro targetUrl na URL do embed.';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>targetDisplay.classList.remove('bg-indigo-50', 'border-indigo-200', 'text-indigo-600');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>targetDisplay.classList.add('bg-red-50', 'border-red-200', 'text-red-600');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Adiciona um aviso visual (sem usar alert())</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>tileWidget.innerHTML += `&lt;p class="mt-4 text-xs text-red-400"&gt;Clique indisponível.&lt;/p&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
