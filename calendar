@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Widget de Link entre Tiles</title>
+    <!-- Carrega o Tailwind CSS para um estilo rápido e responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define a fonte Inter (padrão recomendado) */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f7f9fb; /* Cor de fundo suave */
+        }
+        /* Garantir que o body preencha o iframe/embed */
+        html, body {
+            height: 100%;
+        }
+        .tile-container {
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .tile-container:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .tile-container:active {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="p-4">
+
+    <!-- O Card Principal que representa o Tile Clicável -->
+    <div id="tile-widget" 
+         class="tile-container w-full max-w-sm p-6 bg-white rounded-xl shadow-lg border border-gray-100 flex flex-col items-center text-center">
+        
+        <!-- Ícone (usando Lucide Icons via inline SVG para auto-suficiência) -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link-2 text-indigo-500 mb-4">
+            <path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/>
+        </svg>
+
+        <h2 id="tile-title" class="text-xl font-bold text-gray-800 mb-2">Tile Vinculado</h2>
+        <p class="text-sm text-gray-500 mb-4">Clique para ir ao próximo artefato.</p>
+
+        <!-- Exibe a URL de destino ou uma mensagem de erro -->
+        <div class="p-2 w-full bg-indigo-50 border border-indigo-200 rounded-lg text-sm truncate">
+            <span id="target-display" class="text-indigo-600 font-medium">Carregando...</span>
+        </div>
+    </div>
+
+    <!-- Script JavaScript para funcionalidade -->
+    <script>
+        // Função utilitária para buscar parâmetros da URL (simulando a configuração do xtiles)
+        const getURLParameter = (name) => {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            const regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            const results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        };
+
+        const tileWidget = document.getElementById('tile-widget');
+        const targetDisplay = document.getElementById('target-display');
+        const tileTitle = document.getElementById('tile-title');
+
+        // Pega o URL de destino do parâmetro 'targetUrl' na URL do iframe/widget
+        const targetUrl = getURLParameter('targetUrl');
+        const tileName = getURLParameter('tileName') || 'Tile Vinculado';
+
+        if (targetUrl) {
+            tileTitle.textContent = tileName;
+            
+            // Exibe uma versão amigável da URL
+            try {
+                const url = new URL(targetUrl);
+                targetDisplay.textContent = url.hostname + url.pathname;
+            } catch (e) {
+                // Se a URL for inválida, exibe a URL bruta
+                targetDisplay.textContent = targetUrl;
+            }
+
+            // Lógica de click
+            const handleTileClick = () => {
+                // Abre o link na mesma aba, pois se estiver em um iframe, o xtiles
+                // deve ter a política de segurança que permite a navegação.
+                window.open(targetUrl, '_top');
+            };
+
+            tileWidget.addEventListener('click', handleTileClick);
+            
+        } else {
+            // Caso não haja URL configurada
+            tileWidget.classList.remove('tile-container');
+            tileWidget.style.cursor = 'default';
+            tileTitle.textContent = 'Erro de Configuração';
+            targetDisplay.textContent = 'Por favor, defina o parâmetro targetUrl na URL do embed.';
+            targetDisplay.classList.remove('bg-indigo-50', 'border-indigo-200', 'text-indigo-600');
+            targetDisplay.classList.add('bg-red-50', 'border-red-200', 'text-red-600');
+            
+            // Adiciona um aviso visual (sem usar alert())
+            tileWidget.innerHTML += `<p class="mt-4 text-xs text-red-400">Clique indisponível.</p>`;
+        }
+    </script>
+</body>
+</html>
